@@ -13,7 +13,7 @@ const Phantom = (() => {
     )
       throw new RangeError("Unexpected buffer dimensions");
   }
-  function make(w = 720, h = 432, seed = 148) {
+  function make(w = 720, h = 432, seed = 148, reference = false) {
     const out = new Uint8ClampedArray(w * h);
     check(out, w, h);
     let state = seed >>> 0;
@@ -31,8 +31,10 @@ const Phantom = (() => {
         const x = (i - w / 2) / h,
           y = j / h + 0.135;
         const r = Math.hypot(x, y);
-        if (Math.abs(Math.atan2(x, y)) > 0.79 || r > 1.078 || r < 0.197) continue;
-        const ripple = r + 0.013 * Math.sin(18 * x + 8 * y) + 0.016 * Math.cos(9 * x);
+        if (Math.abs(Math.atan2(x, y)) > 0.79 || r > 1.078 || r < 0.197)
+          continue;
+        const ripple =
+          r + 0.013 * Math.sin(18 * x + 8 * y) + 0.016 * Math.cos(9 * x);
         const peak = (z) => Math.exp(-z * z);
         let base =
           84 +
@@ -47,7 +49,11 @@ const Phantom = (() => {
         }
         out[j * w + i] = Math.max(
           1,
-          base * (0.16 + 0.84 * Math.sqrt(-Math.log(Math.max(noise(), 1e-8)))) + 9 * noise(),
+          reference
+            ? base * (0.16 + (0.84 * Math.sqrt(Math.PI)) / 2) + 4.5
+            : base *
+                (0.16 + 0.84 * Math.sqrt(-Math.log(Math.max(noise(), 1e-8)))) +
+                9 * noise(),
         );
       }
     return out;

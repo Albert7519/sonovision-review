@@ -6,6 +6,25 @@
 
 ![Original and smoothed synthetic test pattern](figure.svg)
 
+## Where does smoothing help?
+
+The full image rewards a different filter from the narrow rim. A band within two pixels of the left circle’s boundary occupies just **1,113 of 165,627** sector pixels. A small global error can hide a large local one.
+
+| Radius | Whole sector RMSE | Left rim RMSE | Left core RMSE |
+| ---: | ---: | ---: | ---: |
+| 0 | 33.75 | 40.35 | 9.54 |
+| 1 | 11.40 | **19.23** | 3.20 |
+| 4 | **6.19** | 30.46 | 1.17 |
+| 6 | 7.11 | 35.75 | **1.07** |
+
+The [sweep](study.js) compares nine radii on the same 24 synthetic fields (seeds 1000–1023). For each field, compute RMSE in 8-bit intensity units separately within each mask. Then average the 24 errors. The core radius is 0.072 times the image height. The 1,113 rim pixels count once each, including the bright ring and both sides of the step.
+
+The reference replaces the random terms in the image generator with their pre-clipping expectations. For uniform U, the mean of √(−log U) is √π/2. Quantization, the lower noise cutoff and clipping mean this target can differ from the expected stored pixel. The reference is an idealized rendering of the known pattern. It cannot establish performance on anatomical images.
+
+Try radius 1 and 4 at 2× zoom. The live view reports change from the *noisy input*. It must read zero at radius zero even though the reference error there is high. This distinction is why the export keeps both views.
+
+Run `node study.js` and inspect the [per-field errors and standard errors](study.json). Only the tested grid and the fixed target geometry were compared.
+
 ## Review in one minute
 
 1. Open [index.html](index.html) in a browser. Drag the divider or use the keyboard-accessible slider.
