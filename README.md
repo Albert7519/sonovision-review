@@ -1,5 +1,7 @@
 # SonoVision · Image review prototype
 
+[Try the interactive demo](https://albert7519.github.io/projects/sonovision/)
+
 **Keep the source visible while comparing a filtered view.** This offline teaching prototype renders a synthetic 720 × 432 sector with three circular targets. No patient images, upload flow, server, model weights or external requests.
 
 ![Original and smoothed synthetic test pattern](figure.svg)
