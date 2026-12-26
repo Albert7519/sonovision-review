@@ -1,0 +1,29 @@
+.lab #png {
+  width: 100%;
+  display: block;
+  height: auto;
+}
+.lab #scan {
+  width: 100%;
+  height: auto;
+  background: #060809;
+  border-radius: 4px;
+  display: block;
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+.lab #scan[data-layout="pair"] {
+  cursor: default;
+}
+.lab .image-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font: 0.8rem var(--code);
+}
+.lab .visual {
+  background: #090e0c;
+}
+.lab .dash {
+  gap: 15px;
+}

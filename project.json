@@ -1,0 +1,12 @@
+{
+  "slug": "sonovision",
+  "title": "SonoVision",
+  "heading": "Keep the original in view",
+  "tag": "SonoVision  /  Scientific communication",
+  "deck": "A smoother image can hide a thin boundary. Compare the same region before and after filtering, then export both views with the settings attached. Every pixel comes from a generated test pattern.",
+  "credit": "Aibo Ge  ·  Team concept, individual presentation and comparison design. This new offline prototype uses a synthetic phantom and a conventional filter. No patient data, model inference or clinical validation.",
+  "scripts": [
+    "phantom.js",
+    "demo/view.js"
+  ]
+}
